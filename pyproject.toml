@@ -1,0 +1,10 @@
+[project]
+name = 'schema-guard'
+version = '0.1.0'
+description = 'Validate model JSONL rows against a JSON schema.'
+authors = [{ name = 'Aoi Tan' }]
+requires-python = '>=3.10'
+dependencies = []
+
+[project.scripts]
+schema-guard = 'schema_guard.cli:main'
