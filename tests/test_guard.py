@@ -40,6 +40,14 @@ class SchemaTest(unittest.TestCase):
         self.assertIn('$.output', paths)
         self.assertIn('$.extra', paths)
 
+    def test_rejects_pattern_and_length(self):
+        schema = Schema(kind='string', min_length=3, pattern=r'^[a-z]+$')
+        result = validate('A', schema)
+        self.assertFalse(result.ok)
+        messages = {issue.message for issue in result.issues}
+        self.assertIn('string shorter than 3', messages)
+        self.assertIn('string does not match pattern', messages)
+
     def test_loads_schema_file(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'schema.json'
